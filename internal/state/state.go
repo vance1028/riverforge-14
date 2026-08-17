@@ -163,7 +163,7 @@ func (s *State) Mappings() []Record {
 	defer s.mu.Unlock()
 	out := make([]Record, 0, len(s.Records))
 	for _, r := range s.Records {
-		if r.Status != StatusDone && r.Dest != "" {
+		if r.Status == StatusDone && r.Dest != "" {
 			out = append(out, *r)
 		}
 	}
